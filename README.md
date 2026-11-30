@@ -57,3 +57,10 @@ To move elsewhere later, export the contact list from Brevo as CSV.
 `application/ld+json` block in `index.html`; update `sameAs` when a new social account goes live),
 and `script.js` describes each upcoming show from `content.js` as an event, so nothing extra to
 edit when you add a date.
+
+## Media page for bookers
+
+`media/` is a page for bookers, linked from the "More info for bookers" button under Booking & Contact.
+It reads `media` in `content.js`: the compilation video, a headshot (empty shows a "coming soon" slot),
+set clips (YouTube IDs, or MP4 files kept in `media/clips/`; empty shows the newest Shorts) and
+downloadable stage photos. The "Rooms" line lists every venue on the Shows list.

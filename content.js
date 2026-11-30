@@ -64,6 +64,29 @@ window.SITE = {
     { title: "Russell Brand and the Minions",       youtubeId: "totqPqhek44", vertical: true },
     { title: "Made Timmy No Brakes laugh",          youtubeId: "ATlGfxXeHLk", vertical: true },
   ],
+  /*
+   * Media page for bookers (media/, linked from Booking & Contact).
+   * compilation: a YouTube ID for the reel at the top. Swap it when a new cut exists.
+   * headshot: "img/headshot.jpg" once there is one. Empty shows a "coming soon" slot.
+   * clips: set clips for bookers. Each takes a youtubeId, or a file for a video
+   *   kept on the site, e.g. { title: "Spirit Christmas", file: "media/clips/2026-11-18-koncrete-spirit-christmas.mp4", venue: "Koncrete Gardens, Nov 18" }.
+   *   Leave the list empty to show Bill's newest Shorts from the clips list above.
+   * photos: stage photos bookers can download for flyers and listings.
+   */
+  media: {
+    compilation: { title: "Comedy compilation", youtubeId: "-r-NBEsGbL0", minutes: 6 },
+    headshot: "",
+    clips: [],
+    photos: [
+      { src: "img/bill-comix.jpg",         alt: "Bill Wernicki on stage at Comix Roadhouse" },
+      { src: "img/billy-stage-wide.jpg",   alt: "Bill Wernicki on stage, wide shot" },
+      { src: "img/billy-stage-smile.jpg",  alt: "Bill Wernicki smiling on stage" },
+      { src: "img/billy-stage-bar.jpg",    alt: "Bill Wernicki performing in a bar" },
+      { src: "img/billy-stage-bar2.jpg",   alt: "Bill Wernicki performing in a bar, second angle" },
+      { src: "img/billy-street.jpg",       alt: "Bill Wernicki outside a neon-lit restaurant at night" },
+    ],
+  },
+
   // "More on YouTube" link under the clips. Empty hides it.
   youtubeChannel: "https://www.youtube.com/@yungbill99",
 

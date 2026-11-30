@@ -603,3 +603,61 @@ h1, h2, h3 { margin: 0; }
 @media (min-width: 900px) {
   .hero__title .hero__comedy::after { left: -22%; right: -22%; }
 }
+
+/* ---------- Booking: link to the media page ---------- */
+.contact__more { margin-top: 28px; display: grid; gap: 10px; justify-items: start; }
+.contact__more p { margin: 0; font-size: 15px; color: var(--accent-sub); }
+.section--contact .btn--ghost { color: var(--accent-ink); border-color: var(--accent-ink); }
+.section--contact .btn--ghost:hover { background: var(--accent-ink); color: var(--accent-deep); }
+
+/* ---------- Media page for bookers (media/) ---------- */
+.media-bar {
+  position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px var(--gutter); background: rgba(11,11,12,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+}
+.media-intro { padding-top: clamp(40px, 7vw, 88px);
+  background: radial-gradient(60% 60% at 85% 10%, rgba(var(--accent-rgb),.18), transparent 70%), var(--bg); }
+.media-intro__grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.media-intro__grid > * { min-width: 0; }
+.media-kicker { margin: 0 0 12px; font: 800 13px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.media-intro__tag { margin: 16px 0 0; font: 400 clamp(22px, 2.6vw, 30px)/1.15 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.media-intro__bio { margin: 16px 0 0; color: #d6d1c7; max-width: 56ch; }
+.media-facts { margin: 28px 0 0; border-top: 1px solid var(--line); }
+.media-facts > div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.media-facts > div[hidden] { display: none; }
+.media-facts dt { font: 800 12px/1.6 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.media-facts dd { margin: 0; overflow-wrap: anywhere; }
+.media-facts a { text-decoration: none; border-bottom: 2px solid var(--accent); }
+.media-intro__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.media-headshot { margin: 0; }
+.media-headshot img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.media-headshot figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; }
+.media-headshot__slot {
+  aspect-ratio: 4 / 5; display: grid; place-content: center; gap: 6px; text-align: center;
+  border: 2px dashed var(--line); background: var(--bg-2);
+}
+.media-headshot__slot span { font: 400 clamp(32px, 4vw, 48px)/1 var(--display); text-transform: uppercase; color: var(--muted); }
+.media-headshot__slot small { font: 800 11px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.clip__frame video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; object-fit: contain; }
+.media-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.media-photo { position: relative; display: block; overflow: hidden; text-decoration: none; background: #000; }
+.media-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .4s ease, filter .4s ease; }
+.media-photo span {
+  position: absolute; right: 10px; bottom: 10px; padding: 6px 10px; background: rgba(11,11,12,.85);
+  font: 800 11px/1 var(--body); letter-spacing: .16em; text-transform: uppercase;
+}
+.media-photo:hover img { transform: scale(1.03); filter: brightness(.85); }
+.media-book__inner { display: grid; gap: 20px; justify-items: start; }
+.media-book .btn--primary { background: var(--bg); color: var(--text); }
+.media-book .btn--primary:hover { background: #000; }
+@media (max-width: 860px) {
+  .media-intro__grid { grid-template-columns: minmax(0, 1fr); }
+  .media-headshot { max-width: 360px; }
+  .media-photos { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .media-photos { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .media-facts > div { grid-template-columns: 1fr; gap: 4px; }
+  .media-bar .nav__logo { font-size: 18px; }
+  .media-bar .nav__logo img { width: 30px; height: 30px; }
+}
