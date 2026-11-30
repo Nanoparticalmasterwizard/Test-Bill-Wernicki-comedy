@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For bookers | Bill Wernicki Comedy</title>
+  <meta name="description" content="Clips, photos and booking info for Bill Wernicki, stand-up comedian out of Connecticut.">
+  <meta property="og:title" content="For bookers | Bill Wernicki Comedy">
+  <meta property="og:description" content="Clips, photos and booking info for Bill Wernicki.">
+  <meta property="og:image" content="https://billwernickicomedy.com/img/bill-comix.jpg">
+  <meta property="og:url" content="https://billwernickicomedy.com/media/">
+  <link rel="canonical" href="https://billwernickicomedy.com/media/">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" type="image/png" href="../img/bill-wernicki-logo.png">
+  <link rel="apple-touch-icon" href="../img/bill-wernicki-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=37">
+</head>
+<body class="media-page">
+  <header class="media-bar">
+    <a class="nav__logo" href="../" aria-label="Bill Wernicki Comedy home"><img src="../img/bill-wernicki-logo.png" alt="" width="36" height="36">BILL&nbsp;WERNICKI&nbsp;COMEDY</a>
+    <a class="btn btn--primary btn--sm" href="../#contact">Book Bill</a>
+  </header>
+
+  <main>
+    <!-- INTRO -->
+    <section class="section media-intro">
+      <div class="media-intro__grid">
+        <div>
+          <p class="media-kicker">For bookers</p>
+          <h1 class="section__title">Bill Wernicki</h1>
+          <p class="media-intro__tag" data-bind="tagline"></p>
+          <p class="media-intro__bio" data-bind="bio"></p>
+          <dl class="media-facts">
+            <div><dt>Based in</dt><dd data-bind="homeBase"></dd></div>
+            <div id="fact-rooms" hidden><dt>Rooms</dt><dd id="rooms"></dd></div>
+            <div id="fact-booking"><dt>Booking</dt><dd><a id="booking-mail"></a></dd></div>
+          </dl>
+          <div class="media-intro__actions">
+            <a class="btn btn--primary" href="../#contact">Book Bill</a>
+            <a class="btn btn--ghost" href="#photos">Photos</a>
+          </div>
+        </div>
+        <figure class="media-headshot" id="headshot"></figure>
+      </div>
+    </section>
+
+    <!-- COMPILATION -->
+    <section class="section section--alt" id="reel">
+      <div class="section__head">
+        <h2 class="section__title">Watch</h2>
+        <p class="section__sub">A few minutes of Bill on stage.</p>
+      </div>
+      <div class="clips clips--lead" id="media-reel"></div>
+      <div class="clips clips--reel" id="media-clips"></div>
+    </section>
+
+    <!-- PHOTOS -->
+    <section class="section" id="photos">
+      <div class="section__head">
+        <h2 class="section__title">Photos</h2>
+        <p class="section__sub">Free to use on flyers, listings and socials. Tap one to download it.</p>
+      </div>
+      <div class="media-photos" id="media-photos"></div>
+    </section>
+
+    <!-- BOOK -->
+    <section class="section section--contact media-book">
+      <div class="media-book__inner">
+        <h2 class="section__title">Book Bill</h2>
+        <p class="section__sub">Clubs, colleges, private events, podcasts and press. Send the date, the room and what you have in mind.</p>
+        <a class="btn btn--primary" href="../#contact">Send a booking request</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer__name"><img src="../img/bill-wernicki-logo.png" alt="" width="40" height="40">BILL WERNICKI COMEDY</span>
+    <span>© <span id="year"></span> Bill Wernicki. All rights reserved.</span>
+    <a href="../">Back to the site →</a>
+  </footer>
+
+  <script src="../content.js?v=31"></script>
+  <script src="media.js?v=1"></script>
+</body>
+</html>
