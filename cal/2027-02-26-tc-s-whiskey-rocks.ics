@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bill Wernicki Comedy//Shows//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-02-26-tc-s-whiskey-rocks@billwernickicomedy.com
+DTSTAMP:20270226T000000Z
+DTSTART;TZID=America/New_York:20270226T200000
+DTEND;TZID=America/New_York:20270226T220000
+SUMMARY:Bill Wernicki Comedy at TC's Whiskey Rocks
+LOCATION:TC's Whiskey Rocks\, West Babylon\, NY
+DESCRIPTION:More: https://billwernickicomedy.com/
+URL:https://billwernickicomedy.com/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bill Wernicki Comedy at TC's Whiskey Rocks
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bill Wernicki Comedy at TC's Whiskey Rocks
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

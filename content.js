@@ -25,6 +25,8 @@ window.SITE = {
    * tickets: false hides the Tickets button (open mics, free shows).
    * Optional: time: "20:00" (24-hour, Eastern) makes the "Remind me" calendar
    * event start then; without it the reminder is an all-day event.
+   * Optional: price: "$15" shows after the time.
+   * Optional: flyer: "img/flyers/....jpg" adds a Flyer button that opens it.
    */
   shows: [
     { date: "2026-11-18", venue: "Toyo Hibachi & Asian Fusion",    city: "Colchester, CT", note: "Open mic", time: "19:00", tickets: false, setMinutes: 7 },
@@ -35,6 +37,7 @@ window.SITE = {
     { date: "2026-11-27", venue: "Comix Roadhouse at Mohegan Sun", city: "Uncasville, CT", note: "Comedy Court: Cash or Lash", time: "22:00", ticketUrl: "https://events.leapevents.com/event/cash-or-lash-112726jzpuuqy", setMinutes: 10 },  // set length is a guess
     { date: "2026-12-02", venue: "Koncrete Gardens",               city: "Hartford, CT", note: "Host & feature", time: "19:30", tickets: false, setMinutes: 10 },
     { date: "2026-12-03", venue: "Comix Roadhouse at Mohegan Sun", city: "Uncasville, CT", note: "Thirsty Thursday", time: "22:00", ticketUrl: "https://events.leapevents.com/event/thirsty-thursday-dec2026lclaj0q", setMinutes: 10 },
+    { date: "2027-02-26", venue: "TC's Whiskey Rocks",             city: "West Babylon, NY", note: "Featuring", time: "20:00", price: "$15", tickets: false, flyer: "img/flyers/2027-02-26-tcs-whiskey-rocks.jpg", setMinutes: 15 },  // doors 7 PM; set length is a guess
 
     // Past shows (fans can mark these "I was there")
     { date: "2026-11-11", venue: "Toyo Hibachi & Asian Fusion",    city: "Colchester, CT", note: "Open mic", tickets: false, setMinutes: 7 },  // set length is a guess
