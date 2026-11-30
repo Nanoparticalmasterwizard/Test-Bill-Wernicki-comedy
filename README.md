@@ -12,6 +12,12 @@ Anything marked `PLACEHOLDER` still needs a real value.
 - **Clips**: use `youtubeId` for YouTube or `instagramUrl` for an Instagram post/reel.
 - **Photos**: drop them in `img/` and point to them from `index.html`.
 
+## Show portal
+
+Shows can also be added from a private page that signs in with Google, so nobody
+has to edit `content.js` by hand. Its source and setup steps are in
+[`tools/show-portal/`](tools/show-portal/README.md).
+
 ## Preview locally
 
 ```
