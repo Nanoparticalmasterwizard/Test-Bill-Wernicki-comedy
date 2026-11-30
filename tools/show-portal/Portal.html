@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0c; --bg-2: #141416; --bg-3: #1b1b1e; --line: #2a2a2e; --text: #f4f1ea; --muted: #a19d95;
+      --accent: #d9442b; --accent-rgb: 217,68,43; --accent-hover: #e8573d; --accent-ink: #fffaf6;
+      --ok: #4fbf7a;
+      --display: "Anton", "Impact", "Arial Narrow Bold", sans-serif;
+      --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text); font: 400 16px/1.5 var(--body);
+      background: radial-gradient(140% 60% at 50% -10%, #2a140e 0%, var(--bg) 55%) fixed, var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; color: inherit; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 140px; }
+
+    /* Header */
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0 8px; }
+    .brand { font: 800 11px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+    .who { font-size: 12px; color: var(--muted); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
+    h1 { font: 400 clamp(44px, 12vw, 72px)/.95 var(--display); text-transform: uppercase; margin: 10px 0 6px; letter-spacing: .01em; }
+    .lede { color: var(--muted); margin: 0 0 20px; }
+
+    .tabs { display: flex; gap: 6px; margin: 0 0 18px; border-bottom: 1px solid var(--line); }
+    .tab { background: none; border: 0; padding: 10px 2px; margin-right: 18px; cursor: pointer; color: var(--muted);
+           font: 800 12px/1 var(--body); letter-spacing: .15em; text-transform: uppercase; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .tab[aria-selected="true"] { color: var(--text); border-color: var(--accent); }
+
+    /* Steps */
+    .step { border: 1px solid var(--line); background: rgba(20,20,22,.85); padding: 20px 16px; margin-bottom: 14px; }
+    .step__head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+    .step__num { font: 400 28px/1 var(--display); color: var(--accent); }
+    .step__title { font: 800 13px/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; }
+    .step__hint { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+    /* Venue tiles */
+    .venues { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .venue {
+      position: relative; text-align: left; cursor: pointer; padding: 14px 12px 12px; min-height: 84px;
+      background: var(--bg-3); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      transition: border-color .15s ease, background .15s ease, transform .1s ease;
+    }
+    .venue:hover { border-color: #4a4a50; }
+    .venue:active { transform: translateY(1px); }
+    .venue__name { font: 400 19px/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+    .venue__city { font-size: 12px; color: var(--muted); }
+    .venue[aria-pressed="true"] { border-color: var(--accent); background: linear-gradient(160deg, rgba(var(--accent-rgb), .22), rgba(var(--accent-rgb), .06)); }
+    .venue[aria-pressed="true"]::after {
+      content: "✓"; position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; display: grid; place-items: center;
+      background: var(--accent); color: var(--accent-ink); font: 800 12px/1 var(--body);
+    }
+    .venue--new { border-style: dashed; color: var(--muted); align-items: flex-start; }
+    .venue--new .venue__name { color: var(--text); }
+
+    /* Fields */
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: grid; gap: 6px; margin-top: 12px; }
+    .field:first-child { margin-top: 0; }
+    .label { font: 600 12px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .label small { text-transform: none; letter-spacing: 0; font-weight: 500; }
+    .input {
+      width: 100%; min-height: 48px; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 0;
+      font-size: 16px; outline: none; transition: border-color .15s ease;
+    }
+    .input:focus { border-color: var(--accent); }
+    .input::placeholder { color: #5f5c57; }
+    input[type="date"].input, input[type="time"].input { -webkit-appearance: none; appearance: none; }
+    ::-webkit-calendar-picker-indicator { filter: invert(.8); cursor: pointer; }
+    .newvenue { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+    .datepretty { font-size: 13px; color: var(--muted); min-height: 1.2em; }
+
+    /* Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      min-height: 40px; padding: 0 14px; cursor: pointer; background: var(--bg-3); border: 1px solid var(--line);
+      font: 700 13px/1 var(--body); letter-spacing: .04em; transition: border-color .15s ease, background .15s ease;
+    }
+    .chip:hover { border-color: #4a4a50; }
+    .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+    /* Ticket toggle */
+    .seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); }
+    .seg button { min-height: 44px; background: var(--bg); border: 0; cursor: pointer; font: 700 13px/1 var(--body); color: var(--muted); }
+    .seg button + button { border-left: 1px solid var(--line); }
+    .seg button[aria-pressed="true"] { background: var(--bg-3); color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
+
+    /* Flyer */
+    .flyer { display: flex; align-items: center; gap: 12px; }
+    .flyer__thumb { width: 64px; height: 80px; background: var(--bg) center/cover no-repeat; border: 1px solid var(--line); flex: none; display: grid; place-items: center; color: #5f5c57; font-size: 22px; }
+    .flyer__btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; cursor: pointer;
+      font: 800 13px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+      border: 2px solid transparent; border-radius: 0; background: none;
+    }
+    .btn--ghost { border-color: var(--line); color: var(--text); }
+    .btn--ghost:hover { border-color: var(--text); }
+    .btn--primary { background: var(--accent); color: var(--accent-ink); }
+    .btn--primary:hover { background: var(--accent-hover); }
+    .btn--sm { min-height: 36px; padding: 0 12px; font-size: 11px; }
+    .btn[disabled] { opacity: .45; cursor: default; }
+
+    /* Preview: same look as the site's Shows list */
+    .preview { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .show { display: grid; grid-template-columns: 72px 1fr; gap: 6px 16px; align-items: center; padding: 18px 0; }
+    .show__date { display: grid; justify-items: start; line-height: 1; }
+    .show__mon { font: 800 13px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+    .show__day { font: 400 44px/1 var(--display); }
+    .show__dow { font: 600 11px/1 var(--body); letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    .show__venue { font: 400 24px/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+    .show__note { display: inline-block; margin-left: 8px; padding: 3px 8px; vertical-align: 3px; font: 800 10px/1 var(--body); letter-spacing: .15em; text-transform: uppercase; border: 1px solid var(--accent); color: var(--accent); }
+    .show__meta { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .show__cta { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .show__cta span { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; font: 800 11px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; border: 2px solid var(--text); }
+    .show__cta .is-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .show__cta .is-off { opacity: .45; }
+    .preview--empty { padding: 18px 0; color: var(--muted); font-size: 14px; }
+
+    /* Save bar */
+    .savebar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: rgba(11,11,12,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+    }
+    .savebar__in { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+    .savebar__msg { flex: 1; font-size: 13px; color: var(--muted); min-width: 0; }
+    .savebar__msg.is-error { color: #ff8a73; }
+    .savebar .btn { min-height: 52px; padding: 0 28px; font-size: 14px; }
+
+    /* Upcoming + accounts lists */
+    .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .list li { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .list__d { font: 800 12px/1.2 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+    .list__v { font: 400 18px/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+    .list__m { font-size: 13px; color: var(--muted); }
+    .list li.is-new { background: linear-gradient(to right, rgba(var(--accent-rgb), .18), transparent 70%); }
+    .tag { font: 800 10px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; padding: 4px 6px; background: var(--accent); color: var(--accent-ink); }
+    .acct { grid-template-columns: 1fr auto !important; }
+    .acct__e { font-weight: 600; word-break: break-all; }
+
+    .switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .switch__text b { display: block; font: 800 13px/1.3 var(--body); letter-spacing: .1em; text-transform: uppercase; }
+    .switch__text span { font-size: 13px; color: var(--muted); }
+    .toggle { position: relative; width: 56px; height: 32px; flex: none; border: 1px solid var(--line); background: var(--bg); cursor: pointer; padding: 0; }
+    .toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; background: var(--muted); transition: transform .15s ease, background .15s ease; }
+    .toggle[aria-checked="true"] { border-color: var(--accent); }
+    .toggle[aria-checked="true"]::after { transform: translateX(24px); background: var(--accent); }
+
+    /* Done screen */
+    .done { text-align: center; padding: 36px 16px; border: 1px solid var(--line); background: rgba(20,20,22,.85); margin-bottom: 14px; }
+    .done__check { width: 64px; height: 64px; margin: 0 auto 16px; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font: 800 30px/1 var(--body); }
+    .done h2 { font: 400 40px/1 var(--display); text-transform: uppercase; margin: 0 0 8px; }
+    .done p { color: var(--muted); margin: 0 0 20px; }
+    .done .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    .loading { padding: 60px 0; text-align: center; color: var(--muted); }
+    .spinner { width: 28px; height: 28px; margin: 0 auto 12px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    [hidden] { display: none !important; }
+    h3.sub { font: 800 13px/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; margin: 28px 0 10px; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    @media (min-width: 640px) {
+      .step { padding: 24px; }
+      .show { grid-template-columns: 96px 1fr auto; gap: 24px; }
+      .show__day { font-size: 52px; }
+      .show__venue { font-size: 28px; }
+      .show__cta { grid-column: auto; margin-top: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Bill Wernicki Comedy</div>
+    <div class="who" id="who"></div>
+  </header>
+  <h1 id="title">Add a show</h1>
+  <p class="lede" id="lede">Pick the room, the night and the time. It goes up on the site's Shows list in about a minute.</p>
+
+  <nav class="tabs" id="tabs" hidden>
+    <button class="tab" type="button" data-tab="add" aria-selected="true">Add a show</button>
+    <button class="tab" type="button" data-tab="accounts" aria-selected="false">Accounts</button>
+  </nav>
+
+  <div id="loading" class="loading"><div class="spinner"></div>Loading the shows list…</div>
+  <div id="fatal" class="step" hidden></div>
+
+  <!-- ===== Add a show ===== -->
+  <section id="pane-add" hidden>
+    <div id="done" class="done" hidden>
+      <div class="done__check">✓</div>
+      <h2>It's on the list</h2>
+      <p id="done-text"></p>
+      <div class="btns">
+        <a class="btn btn--ghost" id="done-site" href="#" target="_blank" rel="noopener">See the site</a>
+        <button class="btn btn--primary" type="button" id="again">Add another</button>
+      </div>
+    </div>
+
+    <form id="form" autocomplete="off" novalidate>
+      <div class="step">
+        <div class="step__head"><span class="step__num">1</span><span class="step__title">Where</span><span class="step__hint">Tap the venue</span></div>
+        <div class="venues" id="venues"></div>
+        <div class="newvenue" id="newvenue" hidden>
+          <div class="grid2">
+            <label class="field"><span class="label">Venue name</span><input class="input" id="nv-name" maxlength="60" placeholder="The Comedy Barn"></label>
+            <label class="field"><span class="label">Town</span><input class="input" id="nv-city" maxlength="40" placeholder="Hartford, CT"></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__head"><span class="step__num">2</span><span class="step__title">When</span></div>
+        <label class="field"><span class="label">Date</span><input class="input" type="date" id="date"><span class="datepretty" id="date-pretty"></span></label>
+        <div class="field">
+          <span class="label">Start time</span>
+          <div class="chips" id="times"></div>
+          <input class="input" type="time" id="time-other" step="900" hidden aria-label="Other start time">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__head"><span class="step__num">3</span><span class="step__title">Bill's role</span><span class="step__hint">Optional</span></div>
+        <div class="chips" id="roles"></div>
+        <label class="field"><span class="label">Or type it <small>(shows as the red tag, like "Thirsty Thursday")</small></span><input class="input" id="role-text" maxlength="40" placeholder="Show name or role"></label>
+        <label class="field"><span class="label">Set length <small>(minutes, for fans' stats)</small></span><input class="input" type="number" inputmode="numeric" id="set" min="1" max="90" style="max-width:140px"></label>
+      </div>
+
+      <div class="step">
+        <div class="step__head"><span class="step__num">4</span><span class="step__title">Tickets &amp; flyer</span><span class="step__hint">Optional</span></div>
+        <div class="field">
+          <span class="label">Tickets</span>
+          <div class="seg" id="ticketmode">
+            <button type="button" data-mode="none" aria-pressed="true">No tickets / free</button>
+            <button type="button" data-mode="link" aria-pressed="false">Ticket link</button>
+          </div>
+        </div>
+        <label class="field" id="ticket-wrap" hidden><span class="label">Ticket link</span><input class="input" type="url" id="ticket" inputmode="url" placeholder="https://"></label>
+        <label class="field"><span class="label">Price <small>(shows after the time)</small></span><input class="input" id="price" maxlength="20" placeholder="$15" style="max-width:200px"></label>
+        <div class="field">
+          <span class="label">Flyer</span>
+          <div class="flyer">
+            <div class="flyer__thumb" id="flyer-thumb">+</div>
+            <div>
+              <div class="flyer__btns">
+                <label class="btn btn--ghost btn--sm" for="flyer">Choose picture</label>
+                <button class="btn btn--ghost btn--sm" type="button" id="flyer-clear" hidden>Remove</button>
+              </div>
+              <div class="muted" id="flyer-name">Adds a "Flyer" button to the show.</div>
+            </div>
+            <input type="file" id="flyer" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__head"><span class="step__num">✓</span><span class="step__title">How it'll look</span></div>
+        <div class="preview" id="preview"></div>
+      </div>
+    </form>
+
+    <h3 class="sub">Coming up on the site</h3>
+    <ul class="list" id="upcoming"></ul>
+  </section>
+
+  <!-- ===== Accounts (owner only) ===== -->
+  <section id="pane-accounts" hidden>
+    <div class="step">
+      <div class="switch">
+        <div class="switch__text">
+          <b>Lock sign-ins</b>
+          <span id="lock-text"></span>
+        </div>
+        <button class="toggle" type="button" role="switch" id="lock" aria-checked="false" aria-label="Lock sign-ins to this list"></button>
+      </div>
+    </div>
+    <h3 class="sub">Accounts that have signed in</h3>
+    <ul class="list" id="accounts"></ul>
+    <p class="muted" style="margin-top:12px">Remove takes someone off the list. While sign-ins are locked, they can't get back in.</p>
+  </section>
+</div>
+
+<div class="savebar" id="savebar" hidden>
+  <div class="savebar__in">
+    <div class="savebar__msg" id="msg">Pick a venue to start.</div>
+    <button class="btn btn--primary" type="button" id="save" disabled>Add show</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var TIMES = ["19:00","19:30","20:00","20:30","21:00","21:30","22:00"];
+  var ROLES = ["Open mic","Host","Featuring","Host & feature","Headlining"];
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+
+  var data = null, saving = false;
+  var st = { venue: null, isNew: false, time: "", otherTime: false, role: "", ticketMode: "none", flyer: null };
+
+  // Outside Google Apps Script this file is only the page's source code.
+  if (!(window.google && google.script && google.script.run)) {
+    $("loading").hidden = true;
+    $("fatal").hidden = false;
+    $("fatal").innerHTML = "<p>This is the show portal's source. It only works from the portal's own Google link.</p>";
+    return;
+  }
+
+  function run(fn, args, ok) {
+    var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (err) {
+      saving = false;
+      setMsg(err && err.message ? err.message : "Something went wrong. Try again.", true);
+      update();
+      if (!data) { $("loading").hidden = true; $("fatal").hidden = false; $("fatal").textContent = err && err.message ? err.message : "Couldn't load the shows list."; }
+    });
+    r[fn].apply(r, args || []);
+  }
+
+  run("getData", [], function (d) { data = d; $("loading").hidden = true; start(); });
+
+  function start() {
+    $("who").textContent = data.me || "";
+    $("pane-add").hidden = false;
+    $("savebar").hidden = false;
+    if (data.admin) { $("tabs").hidden = false; renderAdmin(); }
+    $("date").min = data.today;
+    $("done-site").href = data.siteUrl + "#shows";
+    renderVenues(); renderTimes(); renderRoles(); renderUpcoming(); update();
+  }
+
+  /* ---------- Tabs ---------- */
+  $("tabs").addEventListener("click", function (e) {
+    var t = e.target.closest(".tab"); if (!t) return;
+    [].forEach.call(document.querySelectorAll(".tab"), function (b) { b.setAttribute("aria-selected", b === t ? "true" : "false"); });
+    var acc = t.getAttribute("data-tab") === "accounts";
+    $("pane-add").hidden = acc; $("pane-accounts").hidden = !acc; $("savebar").hidden = acc;
+    $("title").textContent = acc ? "Accounts" : "Add a show";
+    $("lede").textContent = acc ? "Everyone who has signed in to the portal. Only you see this tab." : "Pick the room, the night and the time. It goes up on the site's Shows list in about a minute.";
+    if (acc) run("getAdmin", [], function (a) { data.admin = a; renderAdmin(); });
+  });
+
+  /* ---------- Step 1: venue ---------- */
+  function renderVenues() {
+    var html = data.venues.map(function (v, i) {
+      var on = !st.isNew && st.venue && st.venue.venue === v.venue;
+      return '<button type="button" class="venue" data-i="' + i + '" aria-pressed="' + on + '"><span class="venue__name">' + esc(v.venue) + '</span><span class="venue__city">' + esc(v.city) + '</span></button>';
+    }).join("");
+    html += '<button type="button" class="venue venue--new" data-new="1" aria-pressed="' + st.isNew + '"><span class="venue__name">+ New venue</span><span class="venue__city">Not on the list yet</span></button>';
+    $("venues").innerHTML = html;
+  }
+  $("venues").addEventListener("click", function (e) {
+    var b = e.target.closest(".venue"); if (!b) return;
+    if (b.getAttribute("data-new")) { st.isNew = true; st.venue = null; $("newvenue").hidden = false; setTimeout(function () { $("nv-name").focus(); }, 50); }
+    else {
+      st.isNew = false; st.venue = data.venues[+b.getAttribute("data-i")]; $("newvenue").hidden = true;
+      if (st.venue.setMinutes) $("set").value = st.venue.setMinutes;
+    }
+    renderVenues(); update();
+  });
+  ["nv-name", "nv-city", "date", "time-other", "role-text", "set", "ticket", "price"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      if (id === "role-text") { st.role = ""; renderRoles(); }
+      update();
+    });
+  });
+
+  /* ---------- Step 2: time ---------- */
+  function clock(t) {
+    var p = t.split(":"), h = +p[0], m = +(p[1] || 0);
+    return ((h % 12) || 12) + (m ? ":" + (m < 10 ? "0" : "") + m : "") + (h < 12 ? " AM" : " PM");
+  }
+  function renderTimes() {
+    $("times").innerHTML = TIMES.map(function (t) {
+      return '<button type="button" class="chip" data-t="' + t + '" aria-pressed="' + (!st.otherTime && st.time === t) + '">' + clock(t) + '</button>';
+    }).join("") + '<button type="button" class="chip" data-t="other" aria-pressed="' + st.otherTime + '">Other</button>' +
+      '<button type="button" class="chip" data-t="" aria-pressed="' + (!st.otherTime && st.time === "" && st.timeSet === true) + '">Not sure yet</button>';
+  }
+  $("times").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    var t = b.getAttribute("data-t");
+    st.timeSet = true;
+    if (t === "other") { st.otherTime = true; st.time = ""; $("time-other").hidden = false; $("time-other").focus(); }
+    else { st.otherTime = false; st.time = t; $("time-other").hidden = true; }
+    renderTimes(); update();
+  });
+
+  /* ---------- Step 3: role ---------- */
+  function renderRoles() {
+    var extra = (data.notes || []).filter(function (n) { return ROLES.indexOf(n) < 0 && n.length <= 20; });
+    $("roles").innerHTML = ROLES.concat(extra).map(function (r) {
+      return '<button type="button" class="chip" data-r="' + esc(r) + '" aria-pressed="' + (st.role === r) + '">' + esc(r) + '</button>';
+    }).join("");
+  }
+  $("roles").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    var r = b.getAttribute("data-r");
+    st.role = st.role === r ? "" : r;
+    if (st.role) $("role-text").value = "";
+    renderRoles(); update();
+  });
+
+  /* ---------- Step 4: tickets + flyer ---------- */
+  $("ticketmode").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    st.ticketMode = b.getAttribute("data-mode");
+    [].forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    $("ticket-wrap").hidden = st.ticketMode !== "link";
+    if (st.ticketMode === "link") $("ticket").focus();
+    update();
+  });
+  $("flyer").addEventListener("change", function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { setMsg("The flyer has to be a JPG, PNG or WebP picture.", true); return; }
+    shrink(f, function (dataUrl, type) {
+      st.flyer = { data: dataUrl, type: type, name: f.name };
+      $("flyer-thumb").style.backgroundImage = "url(" + dataUrl + ")"; $("flyer-thumb").textContent = "";
+      $("flyer-name").textContent = f.name; $("flyer-clear").hidden = false;
+      update();
+    });
+  });
+  $("flyer-clear").addEventListener("click", function () {
+    st.flyer = null; $("flyer").value = ""; $("flyer-thumb").style.backgroundImage = ""; $("flyer-thumb").textContent = "+";
+    $("flyer-name").textContent = 'Adds a "Flyer" button to the show.'; this.hidden = true; update();
+  });
+  // Phone photos can be huge: scale big ones down to 1600px so they load fast on the site.
+  function shrink(file, done) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      if (file.size < 900 * 1024) return done(reader.result, file.type);
+      var img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, 1600 / Math.max(img.width, img.height));
+        var c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        done(c.toDataURL("image/jpeg", 0.86), "image/jpeg");
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ---------- The show being built ---------- */
+  function current() {
+    var v = st.isNew ? { venue: $("nv-name").value.trim(), city: $("nv-city").value.trim() } : (st.venue || { venue: "", city: "" });
+    return {
+      venue: v.venue, city: v.city, date: $("date").value,
+      time: st.otherTime ? $("time-other").value : st.time,
+      note: st.role || $("role-text").value.trim(),
+      price: $("price").value.trim(),
+      ticketUrl: st.ticketMode === "link" ? $("ticket").value.trim() : "",
+      setMinutes: +$("set").value || (st.venue && st.venue.setMinutes) || 10,
+    };
+  }
+  function missing(s) {
+    if (!s.venue) return st.isNew ? "Type the venue's name." : "Pick a venue to start.";
+    if (!s.city) return "Add the town, like Hartford, CT.";
+    if (!s.date) return "Pick the date.";
+    if (s.date < data.today) return "That date has already passed.";
+    if (!st.timeSet || (st.otherTime && !s.time)) return "Pick a start time.";
+    if (st.ticketMode === "link" && !/^https:\/\/\S+$/.test(s.ticketUrl)) return "Paste the ticket link (starts with https://).";
+    return "";
+  }
+  function parseDate(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+
+  function update() {
+    var s = current();
+    var d = s.date ? parseDate(s.date) : null;
+    $("date-pretty").textContent = d ? DOW[d.getDay()] + ", " + MON[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear() : "";
+    var problem = missing(s);
+    $("save").disabled = !!problem || saving;
+    if (!saving) setMsg(problem || (s.venue + " · " + MON[d.getMonth()] + " " + d.getDate() + (s.time ? " · " + clock(s.time) : "")), false);
+    renderPreview(s, d);
+  }
+  function setMsg(t, err) { $("msg").textContent = t; $("msg").className = "savebar__msg" + (err ? " is-error" : ""); }
+
+  function renderPreview(s, d) {
+    if (!s.venue && !d) { $("preview").innerHTML = '<div class="preview--empty">Your show shows up here as you fill it in.</div>'; return; }
+    var cta = st.ticketMode === "link" ? '<span class="is-primary">Tickets</span>' : "";
+    if (st.flyer) cta += "<span>Flyer</span>";
+    cta += "<span>Remind me</span>";
+    $("preview").innerHTML = '<div class="show">' +
+      '<div class="show__date"><span class="show__mon">' + (d ? MON[d.getMonth()] : "—") + '</span><span class="show__day">' + (d ? d.getDate() : "?") + '</span><span class="show__dow">' + (d ? DOW[d.getDay()] + " " + d.getFullYear() : "") + '</span></div>' +
+      '<div><div class="show__venue">' + esc(s.venue || "Venue") + (s.note ? '<span class="show__note">' + esc(s.note) + '</span>' : "") + '</div>' +
+      '<div class="show__meta">' + esc(s.city || "Town") + (s.time ? " · " + clock(s.time) : "") + (s.price ? " · " + esc(/^\d+(\.\d\d)?$/.test(s.price) ? "$" + s.price : s.price) : "") + '</div></div>' +
+      '<div class="show__cta">' + cta + '</div></div>';
+  }
+
+  /* ---------- Save ---------- */
+  $("save").addEventListener("click", function () {
+    var s = current();
+    if (missing(s) || saving) return;
+    saving = true; $("save").disabled = true; setMsg("Saving to the site…", false);
+    if (st.flyer) s.flyer = { data: st.flyer.data, type: st.flyer.type };
+    run("addShow", [s], function (d) {
+      saving = false;
+      var keepAdmin = data.admin; data = d; if (!data.admin) data.admin = keepAdmin;
+      var dd = parseDate(s.date);
+      $("done-text").textContent = s.venue + ", " + DOW[dd.getDay()] + " " + MON[dd.getMonth()] + " " + dd.getDate() + (s.time ? " at " + clock(s.time) : "") + ". It'll be live on the site in about a minute.";
+      $("form").hidden = true; $("done").hidden = false; $("savebar").hidden = true;
+      renderUpcoming(); window.scrollTo(0, 0);
+    });
+  });
+  $("again").addEventListener("click", function () {
+    $("form").reset(); st = { venue: null, isNew: false, time: "", otherTime: false, role: "", ticketMode: "none", flyer: null };
+    $("newvenue").hidden = true; $("time-other").hidden = true; $("ticket-wrap").hidden = true; $("flyer-clear").click();
+    [].forEach.call($("ticketmode").querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-mode") === "none" ? "true" : "false"); });
+    $("done").hidden = true; $("form").hidden = false; $("savebar").hidden = false;
+    renderVenues(); renderTimes(); renderRoles(); update();
+  });
+
+  /* ---------- Lists ---------- */
+  function renderUpcoming() {
+    var a = data.added;
+    if (!data.upcoming.length) { $("upcoming").innerHTML = '<li><span></span><span class="list__m">No upcoming shows yet.</span><span></span></li>'; return; }
+    $("upcoming").innerHTML = data.upcoming.map(function (s) {
+      var d = parseDate(s.date);
+      var isNew = a && a.date === s.date && a.venue === s.venue;
+      return '<li' + (isNew ? ' class="is-new"' : '') + '><span class="list__d">' + MON[d.getMonth()] + " " + d.getDate() + '<br>' + DOW[d.getDay()] + '</span>' +
+        '<span><span class="list__v">' + esc(s.venue) + '</span><br><span class="list__m">' + esc(s.city) + (s.time ? " · " + clock(s.time) : "") + (s.note ? " · " + esc(s.note) : "") + '</span></span>' +
+        (isNew ? '<span class="tag">New</span>' : '<span></span>') + '</li>';
+    }).join("");
+  }
+
+  function ago(iso) {
+    if (!iso) return "";
+    var mins = Math.round((Date.now() - Date.parse(iso)) / 60000);
+    if (mins < 2) return "just now";
+    if (mins < 60) return mins + " min ago";
+    var h = Math.round(mins / 60); if (h < 24) return h + " hr ago";
+    var dd = Math.round(h / 24); return dd + (dd === 1 ? " day ago" : " days ago");
+  }
+  function renderAdmin() {
+    var ad = data.admin;
+    $("lock").setAttribute("aria-checked", ad.locked ? "true" : "false");
+    $("lock-text").textContent = ad.locked ? "On: only the accounts below can get in." : "Off: anyone with a Google account can sign in.";
+    $("accounts").innerHTML = ad.accounts.length ? ad.accounts.map(function (a) {
+      return '<li class="acct"><span><span class="acct__e">' + esc(a.email) + '</span>' + (a.owner ? ' <span class="tag">You</span>' : '') +
+        '<br><span class="list__m">Last in ' + esc(ago(a.last)) + ' · ' + a.shows + (a.shows === 1 ? " show" : " shows") + ' added</span></span>' +
+        (a.owner ? '<span></span>' : '<button class="btn btn--ghost btn--sm" type="button" data-rm="' + esc(a.email) + '">Remove</button>') + '</li>';
+    }).join("") : '<li class="acct"><span class="list__m">Nobody has signed in yet.</span><span></span></li>';
+  }
+  $("lock").addEventListener("click", function () {
+    var on = this.getAttribute("aria-checked") !== "true";
+    this.setAttribute("aria-checked", on ? "true" : "false");
+    run("setLocked", [on], function (a) { data.admin = a; renderAdmin(); });
+  });
+  $("accounts").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-rm]"); if (!b) return;
+    var email = b.getAttribute("data-rm");
+    if (b.getAttribute("data-sure") !== "1") { b.setAttribute("data-sure", "1"); b.textContent = "Tap to confirm"; return; }
+    b.disabled = true;
+    run("removeAccount", [email], function (a) { data.admin = a; renderAdmin(); });
+  });
+})();
+</script>
+</body>
+</html>
