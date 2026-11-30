@@ -75,7 +75,7 @@
   function info(s) {
     return '<div><div class="show__venue">' + esc(s.venue) +
       (s.note ? '<span class="show__note">' + esc(s.note) + '</span>' : "") + '</div>' +
-      '<div class="show__meta">' + esc(s.city) + (s.time ? " · " + clock(s.time) : "") + '</div></div>';
+      '<div class="show__meta">' + esc(s.city) + (s.time ? " · " + clock(s.time) : "") + (s.price ? " · " + esc(s.price) : "") + '</div></div>';
   }
   // "19:00" -> "7 PM", "19:30" -> "7:30 PM"
   function clock(t) {
@@ -126,12 +126,13 @@
         : s.ticketUrl
         ? '<a class="btn btn--primary btn--sm" href="' + esc(s.ticketUrl) + '" target="_blank" rel="noopener">Tickets</a>'
         : '<span class="btn btn--ghost btn--sm" aria-disabled="true">Tickets soon</span>';
+      var flyer = s.flyer ? '<a class="btn btn--ghost btn--sm" href="' + esc(s.flyer) + '" target="_blank" rel="noopener" aria-label="See the flyer for ' + esc(s.venue) + '">Flyer</a>' : "";
       var remind = '<a class="btn btn--ghost btn--sm btn--remind" href="' + esc(calendarHref(s)) + '"' +
         (isApple ? "" : ' target="_blank" rel="noopener"') + ' aria-label="Add ' + esc(s.venue) + ' to your calendar">Remind me</a>';
       var first = i === 0;
       return '<li class="show reveal' + (first ? ' show--next" id="next-show' : '') + '">' + dateBlock(s) +
         info(s).replace('<div class="show__venue">', first ? '<div class="show__venue"><span class="show__nextup">Next up</span>' : '<div class="show__venue">') +
-        '<div class="show__cta">' + cta + remind + '</div></li>';
+        '<div class="show__cta">' + cta + flyer + remind + '</div></li>';
     }).join("");
 
     var n = upcoming[0];
@@ -165,10 +166,11 @@
           address: { "@type": "PostalAddress", addressLocality: parts[0].trim(), addressRegion: (parts[1] || "").trim(), addressCountry: "US" }
         },
         performer: { "@type": "Person", name: "Bill Wernicki", url: "https://billwernickicomedy.com/" },
-        image: "https://billwernickicomedy.com/img/bill-comix.jpg",
+        image: "https://billwernickicomedy.com/" + (s.flyer || "img/bill-comix.jpg"),
         url: "https://billwernickicomedy.com/#shows"
       };
       if (s.ticketUrl) ev.offers = { "@type": "Offer", url: s.ticketUrl, availability: "https://schema.org/InStock" };
+      else if (s.price) ev.offers = { "@type": "Offer", price: String(s.price).replace(/[^0-9.]/g, ""), priceCurrency: "USD", availability: "https://schema.org/InStock" };
       return ev;
     });
     if (!events.length) return;
