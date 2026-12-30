@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bill Wernicki Comedy</title>
-  <meta name="description" content="Bill Wernicki Comedy: Connecticut stand-up. Show dates, clips and booking.">
+  <meta name="description" content="Bill Wernicki Comedy: Connecticut stand-up. Clips and booking.">
   <meta property="og:title" content="Bill Wernicki Comedy">
-  <meta property="og:description" content="Upcoming shows, clips and booking.">
+  <meta property="og:description" content="Clips and booking.">
   <meta property="og:image" content="https://billwernickicomedy.com/img/bill-comix.jpg">
   <meta property="og:url" content="https://billwernickicomedy.com/">
   <meta property="og:type" content="website">
@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=36">
+  <link rel="stylesheet" href="styles.css?v=37">
   <script>
     /* Hero name intro: hold the lines back until the display font is ready, then
        settle them in, COMEDY with a red glow. Never waits more than 1.2s. */
@@ -48,7 +48,7 @@
   </script>
 </head>
 <body id="top">
-  <a class="skip" href="#shows">Skip to shows</a>
+  <a class="skip" href="#watch">Skip to clips</a>
 
   <header class="nav">
     <a class="nav__logo" href="#top" aria-label="Bill Wernicki home"><img src="img/bill-wernicki-logo.png" alt="" width="36" height="36">BILL&nbsp;WERNICKI&nbsp;COMEDY</a>
@@ -56,7 +56,7 @@
       <span></span><span></span>
     </button>
     <nav class="nav__links" id="nav-links">
-      <a href="#shows">Shows</a>
+      <!-- Shows hidden for now: delete the comment marks to bring it back. <a href="#shows">Shows</a> -->
       <a href="#watch">Watch</a>
       <a href="#more">More</a>
       <!-- Merch hidden for now: delete the comment marks to bring it back. <a href="#merch">Merch</a> -->
@@ -76,7 +76,7 @@
         <h1 class="hero__title"><span>Bill</span><span>Wernicki</span><span class="hero__comedy">Comedy</span></h1>
         <p class="hero__tag" data-bind="tagline"></p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#shows">See him live</a>
+          <a class="btn btn--primary" href="#watch">Watch clips</a>
           <a class="btn btn--ghost" href="#join">Get show alerts</a>
         </div>
       </div>
@@ -88,12 +88,12 @@
 
 
     <!-- SCROLLING DATES -->
-    <div class="marquee" aria-hidden="true">
+    <div class="marquee" aria-hidden="true" hidden><!-- hidden with Shows: remove "hidden" to bring the scrolling dates back -->
       <div class="marquee__track" id="marquee"></div>
     </div>
 
     <!-- SHOWS -->
-    <section class="section" id="shows">
+    <section class="section" id="shows" hidden><!-- hidden for now: remove "hidden" here, and put the Shows nav link back, to bring the show list back -->
       <div class="section__head">
         <h2 class="section__title">Shows</h2>
       </div>
@@ -237,7 +237,7 @@
   </footer>
 
   <script src="content.js?v=30"></script>
-  <script src="script.js?v=23"></script>
+  <script src="script.js?v=24"></script>
   <script src="signup.js?v=10"></script>
 </body>
 </html>

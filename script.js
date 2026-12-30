@@ -117,6 +117,9 @@
     return "cal/" + s.date + "-" + s.venue.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".ics";
   }
 
+  // Shows can be hidden in index.html (hidden on #shows); then nothing else
+  // on the page points at them: no hero "Next show" card, no event data.
+  var showsOn = !$("#shows").hidden;
   var list = $("#shows-list");
   if (!upcoming.length) {
     list.innerHTML = '<li class="shows__empty">New dates coming soon. Follow on Instagram to hear first, or <a href="#contact">book Bill</a>.</li>';
@@ -137,9 +140,11 @@
 
     var n = upcoming[0];
     var next = $("#hero-next");
+    if (showsOn) {
     next.hidden = false;
     next.setAttribute("href", "#next-show");
     $(".hero__next-body", next).textContent = MON[n.d.getMonth()] + " " + n.d.getDate() + " · " + n.city;
+    }
   }
 
   // Search engines: describe upcoming shows as events (schema.org), so a
@@ -173,7 +178,7 @@
       else if (s.price) ev.offers = { "@type": "Offer", price: String(s.price).replace(/[^0-9.]/g, ""), priceCurrency: "USD", availability: "https://schema.org/InStock" };
       return ev;
     });
-    if (!events.length) return;
+    if (!showsOn || !events.length) return;
     var ld = document.createElement("script");
     ld.type = "application/ld+json";
     ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": events }).replace(/</g, "\\u003c");
